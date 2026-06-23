@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Us - CampExplorer</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            background-image: url('./image/camp1.jpg');
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<section class="about-hero">
+    <div class="about-overlay">
+        <h1>About Us</h1>
+        <p>WHERE ADVENTURE BEGINS</p>
+    </div>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="about-intro">
+    <p>
+        At CampExplorer, our journey began with a deep-rooted passion for traveling,
+        exploring untouched places, and reconnecting with nature. What started as
+        personal escapes into the wild soon evolved into a bigger purpose—
+        making camping accessible, affordable, and enjoyable for everyone in India.
+    </p>
+</section>
+
+<!-- ================= HOW IT STARTED ================= -->
+<section class="about-story">
+    <div class="story-container">
+
+        <div class="story-text">
+            <h2>How It All Started</h2>
+            <p>
+                As avid travelers and explorers, we discovered that some of the most peaceful and
+                transformative experiences came from spending nights under the stars, beside rivers,
+                or in the embrace of mountains. Yet in India, camping often remains out of reach for
+                many—due to costly equipment, limited access, and lack of guidance.
+                This realization led us to create CampExplorer, a platform built by campers,
+                for everyone.
+            </p>
+        </div>
+
+        <div class="story-slider">
+            <div class="slides">
+                <img src="/image/p2.jpg" class="slide active">
+                <img src="/image/p3.jpg" class="slide">
+                <img src="/image/p4.jpg" class="slide">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= FULL WIDTH IMAGE ================= -->
+<section class="wide-image">
+    <img src="/image/hiki.jpg">
+</section>
+
+<!-- ================= MISSION & VISION ================= -->
+<section class="mission-vision">
+
+    <div class="mv-container">
+
+        <div class="mv-card">
+            <h3>Our Mission</h3>
+            <p>
+                To democratize camping in India by offering an affordable,
+                user-driven, all-in-one camping platform where you can list,
+                book, shop, and share your camping journey.
+            </p>
+        </div>
+
+        <div class="mv-card">
+            <h3>Our Vision</h3>
+            <ul>
+                <li>Build India’s strongest camping community</li>
+                <li>Help every traveler camp confidently</li>
+                <li>Encourage eco-friendly travel</li>
+                <li>Make camping accessible to all</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= WHAT WE OFFER ================= -->
+<section class="offer-section">
+    <h2>What We Offer</h2>
+    <p class="subtitle" >COMPREHENSIVE CAMPING SOLUTIONS</p>
+
+    <div class="offer-container">
+
+        <div class="offer-card">
+            <div class="icon">🏕</div>
+            <h3>Affordable Camping</h3>
+            <p>Camping should feel like adventure, not an expensive hotel stay.</p>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">📍</div>
+            <h3>List Your Campsite</h3>
+            <p>Own a campsite or discovered a free spot? Share it with others.</p>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">✔</div>
+            <h3>Book Camps with Ease</h3>
+            <p>Choose from verified spots across rivers, forests, and hills.</p>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">🛒</div>
+            <h3>Camping Store</h3>
+            <p>Buy affordable and tested gear for your adventures.</p>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">⭐</div>
+            <h3>Share Your Journey</h3>
+            <p>Post reviews, photos, and tips to guide fellow campers.</p>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">🎁</div>
+            <h3>Earn Rewards</h3>
+            <p>Contribute to the community and redeem rewards.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= JOIN SECTION ================= -->
+<section class="join-section">
+    <div class="join-overlay">
+        <h2>Join the Movement</h2>
+        <p>
+            CampExplorer isn’t just a platform—it’s a movement to bring people back to nature.
+            We invite you to explore, contribute, and build a culture of sustainable,
+            affordable, and community-led camping across India.
+        </p>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- Left -->
+        <div class="footer-left">
+            <h3>CampExplorer</h3>
+            <p>"Bringing campers and campsites together, the Explorer way"</p>
+
+            <div class="social-icons">
+                <!-- <span>🔵</span>
+                <span>📸</span>
+                <span>▶</span> -->
+            </div>
+        </div>
+
+        <!-- Center -->
+        <div class="footer-center">
+            <h4>CONTACT US</h4>
+            <p>+91 98765 43210</p>
+            <p>campexplorer@gmail.com</p>
+        </div>
+
+        <!-- Right -->
+        <div class="footer-right">
+            <h4>NEWSLETTER</h4>
+            <p>Get the latest updates and offers.</p>
+            <div class="newsletter">
+                <input type="email" placeholder="Email">
+                <button>➤</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CampExplorer. All rights reserved.
+    </div>
+
+</footer>
+
+<!-- ================= SLIDER SCRIPT ================= -->
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    slides[index].classList.add("active");
+}
+
+setInterval(() => {
+    currentSlide++;
+    if (currentSlide >= slides.length) {
+        currentSlide = 0;
+    }
+    showSlide(currentSlide);
+}, 3000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mussoorie Camps & Packages</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            background:#000d1a;
+            color:white;
+            font-family:Segoe UI;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= INTRO ================= -->
+<section class="destination-info">
+    <h1>Mussoorie Camping & Adventure Packages</h1>
+    <p>
+        Experience the Queen of Hills with scenic camping,
+        adventure activities, and curated travel packages.
+    </p>
+</section>
+
+
+<!-- ================= CAMPING SITES ================= -->
+<section class="properties">
+
+    <div class="property-card">
+        <img src="./image/spiti valley.jpg">
+        <div class="property-info">
+            <h3>Cloud View Camp</h3>
+            <p>Mountain view tents with bonfire.</p>
+            <p class="price">₹2,800 / night</p>
+            <button onclick="openModal('Cloud View Camp',2800)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="property-card">
+        <img src="./image/forest edge.jpg">
+        <div class="property-info">
+            <h3>Forest Edge Retreat</h3>
+            <p>Peaceful forest camping stay.</p>
+            <p class="price">₹2,300 / night</p>
+            <button onclick="openModal('Forest Edge Retreat',2300)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================= ITINERARY PACKAGES ================= -->
+<section class="itinerary-section">
+
+    <h2>Adventure Packages</h2>
+
+    <div class="itinerary-container">
+
+        <div class="itinerary-card">
+            <h3>2 Days Adventure Camp</h3>
+            <ul>
+                <li>Bonfire Night</li>
+                <li>Guided Trek</li>
+                <li>Breakfast Included</li>
+            </ul>
+            <p class="price">₹2,999</p>
+            <button onclick="openModal('2 Days Adventure Camp',2999)">
+                Book Package
+            </button>
+        </div>
+
+        <div class="itinerary-card">
+            <h3>3 Days Explorer Package</h3>
+            <ul>
+                <li>Kempty Falls Visit</li>
+                <li>Gun Hill Ropeway</li>
+                <li>Camping + Meals</li>
+            </ul>
+            <p class="price">₹5,499</p>
+            <button onclick="openModal('3 Days Explorer Package',5499)">
+                Book Package
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BOOKING MODAL ================= -->
+<div id="bookingModal" class="modal">
+
+<div class="modal-content">
+
+<span class="close-btn" onclick="closeModal()">&times;</span>
+
+<div class="modal-container">
+
+<!-- LEFT SIDE -->
+<div class="booking-section">
+<h2>Booking Details</h2>
+
+<input type="text" id="fullName" placeholder="Full Name">
+<input type="email" id="email" placeholder="Email">
+<input type="date" id="checkin">
+<input type="date" id="checkout">
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="payment-section">
+
+<h2>Payment Details</h2>
+
+<p><strong>Selected:</strong> <span id="campName"></span></p>
+<p><strong>Price:</strong> ₹<span id="campPrice"></span></p>
+<p><strong>Total:</strong> ₹<span id="totalAmount"></span></p>
+
+<input type="text" id="cardNumber" placeholder="Card Number (16 digits)">
+<input type="password" id="cvv" placeholder="CVV">
+
+<p id="paymentStatus"></p>
+
+<button onclick="payNow()">Proceed to Pay</button>
+
+</div>
+
+</div>
+</div>
+</div>
+<script>
+
+let selectedPrice = 0;
+
+function openModal(name, price) {
+    document.getElementById("bookingModal").style.display = "flex";
+    document.getElementById("campName").innerText = name;
+    document.getElementById("campPrice").innerText = price;
+    selectedPrice = price;
+}
+
+function closeModal() {
+    document.getElementById("bookingModal").style.display = "none";
+}
+
+document.getElementById("checkout").addEventListener("change", function() {
+
+    let checkin = new Date(document.getElementById("checkin").value);
+    let checkout = new Date(this.value);
+
+    if (checkout > checkin) {
+        let nights = (checkout - checkin)/(1000*60*60*24);
+        document.getElementById("totalAmount").innerText =
+            nights * selectedPrice;
+    }
+});
+
+function payNow() {
+
+    let card = document.getElementById("cardNumber").value;
+    let status = document.getElementById("paymentStatus");
+
+    if(card.length !== 16){
+        status.style.color="red";
+        status.innerText="Card must be 16 digits.";
+        return;
+    }
+
+    status.style.color="orange";
+    status.innerText="Processing Payment...";
+
+    setTimeout(()=>{
+        status.style.color="green";
+        status.innerText="Booking Confirmed Successfully!";
+    },2000);
+}
+
+</script>

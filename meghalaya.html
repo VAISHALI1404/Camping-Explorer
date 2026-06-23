@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Krang Suri Camping</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            background: linear-gradient(135deg,#001a26,#003d4d);
+            color:white;
+            font-family:Segoe UI;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= DESTINATION INTRO ================= -->
+<section class="destination-info">
+    <h1>Krang Suri Waterfall Camping</h1>
+    <p>
+        Located in Meghalaya, Krang Suri is famous for its crystal-clear blue
+        waterfall and scenic beauty. Enjoy riverside camping, cliff jumping,
+        nature exploration, and peaceful nights near the waterfall.
+    </p>
+</section>
+
+
+<!-- ================= CAMPING PROPERTIES ================= -->
+<section class="properties">
+
+    <div class="property-card">
+        <img src="./image/krang1.jpg">
+        <div class="property-info">
+            <h3>Waterfall View Camp</h3>
+            <p>Stay close to the blue waterfall with stunning views.</p>
+            <p class="price">₹2,700 / night</p>
+            <button onclick="openModal('Waterfall View Camp',2700)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="property-card">
+        <img src="./image/krang2.jpg">
+        <div class="property-info">
+            <h3>Riverside Nature Camp</h3>
+            <p>Camp beside the flowing river with bonfire nights.</p>
+            <p class="price">₹2,300 / night</p>
+            <button onclick="openModal('Riverside Nature Camp',2300)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="property-card">
+        <img src="./image/krang3.jpg">
+        <div class="property-info">
+            <h3>Adventure Base Camp</h3>
+            <p>Perfect for cliff jumping & waterfall trekking.</p>
+            <p class="price">₹2,900 / night</p>
+            <button onclick="openModal('Adventure Base Camp',2900)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="property-card">
+        <img src="./image/krang4.jpg">
+        <div class="property-info">
+            <h3>Eco Bamboo Camp</h3>
+            <p>Eco-friendly bamboo tents in nature surroundings.</p>
+            <p class="price">₹2,500 / night</p>
+            <button onclick="openModal('Eco Bamboo Camp',2500)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="property-card">
+        <img src="./image/krang5.jpg">
+        <div class="property-info">
+            <h3>Blue Lagoon Retreat</h3>
+            <p>Premium tents near the lagoon & waterfall.</p>
+            <p class="price">₹3,200 / night</p>
+            <button onclick="openModal('Blue Lagoon Retreat',3200)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================= ITINERARY SECTION ================= -->
+<section class="itinerary-section">
+
+    <h2>🌊 Krang Suri Experience Packages</h2>
+
+    <div class="itinerary-container">
+
+        <div class="itinerary-card">
+            <h3>2 Days Waterfall Escape</h3>
+            <ul>
+                <li>Waterfall Visit</li>
+                <li>Cliff Jumping Experience</li>
+                <li>Bonfire Night</li>
+                <li>Nature Walk</li>
+            </ul>
+            <p class="price">Package from ₹3,299</p>
+            <button onclick="openModal('2 Days Waterfall Escape',3299)">
+                Book Package
+            </button>
+        </div>
+
+        <div class="itinerary-card">
+            <h3>3 Days Meghalaya Explorer</h3>
+            <ul>
+                <li>Krang Suri Waterfall</li>
+                <li>Dawki River Visit</li>
+                <li>Living Root Bridges</li>
+                <li>Camping + Meals</li>
+            </ul>
+            <p class="price">Package from ₹6,199</p>
+            <button onclick="openModal('3 Days Meghalaya Explorer',6199)">
+                Book Package
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
+
+<!-- ===== BOOKING + PAYMENT MODAL ===== -->
+<div id="bookingModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+
+        <div class="modal-container">
+
+            <!-- ================= LEFT : BOOKING ================= -->
+            <div class="booking-section">
+                <h2>Booking Details</h2>
+
+                <input type="text" id="fullName" placeholder="Full Name">
+                <small class="error" id="nameError"></small>
+
+                <input type="email" id="email" placeholder="Email Address">
+                <small class="error" id="emailError"></small>
+
+                <input type="tel" id="phone" placeholder="Phone Number">
+                <small class="error" id="phoneError"></small>
+
+                <label>Check-in</label>
+                <input type="date" id="checkin">
+                <small class="error" id="checkinError"></small>
+
+                <label>Check-out</label>
+                <input type="date" id="checkout">
+                <small class="error" id="checkoutError"></small>
+            </div>
+
+
+            <!-- ================= RIGHT : PAYMENT ================= -->
+            <div class="payment-section">
+                <h2>Payment Details</h2>
+
+                <div class="summary-box">
+                    <p><strong>Camp:</strong> <span id="campName"></span></p>
+                    <p><strong>Price/Night:</strong> ₹<span id="campPrice"></span></p>
+                    <p><strong>Total:</strong> ₹<span id="totalAmount"></span></p>
+                </div>
+
+                <input type="text" id="cardName" placeholder="Card Holder Name">
+                <small class="error" id="cardNameError"></small>
+
+                <input type="text" id="cardNumber" placeholder="Card Number (16 digits)">
+                <small class="error" id="cardNumberError"></small>
+
+                <div class="card-row">
+                    <div>
+                        <input type="text" id="expiry" placeholder="MM/YY">
+                        <small class="error" id="expiryError"></small>
+                    </div>
+
+                    <div>
+                        <input type="password" id="cvv" placeholder="CVV">
+                        <small class="error" id="cvvError"></small>
+                    </div>
+                </div>
+
+                <p id="paymentStatus" class="payment-status"></p>
+
+                <button id="payBtn" onclick="payNow()">Proceed to Pay</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>    
+
+let selectedPrice = 0;
+
+// ================= OPEN MODAL =================
+function openModal(name, price) {
+    document.getElementById("bookingModal").style.display = "flex";
+    document.getElementById("campName").innerText = name;
+    document.getElementById("campPrice").innerText = price;
+    document.getElementById("totalAmount").innerText = "";
+    selectedPrice = price;
+}
+
+// ================= CLOSE MODAL =================
+function closeModal() {
+    document.getElementById("bookingModal").style.display = "none";
+}
+
+// ================= CALCULATE TOTAL =================
+document.getElementById("checkin").addEventListener("change", calculateTotal);
+document.getElementById("checkout").addEventListener("change", calculateTotal);
+
+function calculateTotal() {
+
+    let checkinValue = document.getElementById("checkin").value;
+    let checkoutValue = document.getElementById("checkout").value;
+
+    if (!checkinValue || !checkoutValue) return;
+
+    let checkin = new Date(checkinValue);
+    let checkout = new Date(checkoutValue);
+
+    let error = document.getElementById("checkoutError");
+
+    if (checkout <= checkin) {
+        error.innerText = "Check-out must be after check-in.";
+        document.getElementById("totalAmount").innerText = "";
+        return;
+    }
+
+    error.innerText = "";
+
+    let nights = (checkout - checkin) / (1000 * 60 * 60 * 24);
+    let total = nights * selectedPrice;
+
+    document.getElementById("totalAmount").innerText = total;
+}
+
+
+// ================= NAME VALIDATION =================
+document.getElementById("fullName").addEventListener("input", function() {
+
+    let name = this.value.trim();
+    let error = document.getElementById("nameError");
+
+    if (name === "") {
+        error.innerText = "Full Name is mandatory.";
+        this.classList.add("invalid");
+        this.classList.remove("valid");
+    }
+    else if (name.length < 3) {
+        error.innerText = "Name must be at least 3 characters.";
+        this.classList.add("invalid");
+        this.classList.remove("valid");
+    }
+    else {
+        error.innerText = "";
+        this.classList.remove("invalid");
+        this.classList.add("valid");
+    }
+});
+
+
+// ================= CARD NUMBER VALIDATION =================
+document.getElementById("cardNumber").addEventListener("input", function() {
+
+    let error = document.getElementById("cardNumberError");
+
+    // Allow numbers only
+    this.value = this.value.replace(/\D/g, '');
+
+    if (this.value.length === 0) {
+        error.innerText = "Card Number is mandatory.";
+        this.classList.add("invalid");
+        this.classList.remove("valid");
+    }
+    else if (this.value.length !== 16) {
+        error.innerText = "Card Number must be exactly 16 digits.";
+        this.classList.add("invalid");
+        this.classList.remove("valid");
+    }
+    else {
+        error.innerText = "";
+        this.classList.remove("invalid");
+        this.classList.add("valid");
+    }
+});
+
+
+// ================= CVV VALIDATION =================
+document.getElementById("cvv").addEventListener("input", function() {
+
+    let error = document.getElementById("cvvError");
+
+    if (!/^\d{3}$/.test(this.value)) {
+        error.innerText = "CVV must be 3 digits.";
+        this.classList.add("invalid");
+        this.classList.remove("valid");
+    } else {
+        error.innerText = "";
+        this.classList.remove("invalid");
+        this.classList.add("valid");
+    }
+});
+// ================= PAYMENT FUNCTION =================
+function payNow() {
+
+    let name = document.getElementById("fullName").value.trim();
+    let card = document.getElementById("cardNumber").value.trim();
+    let total = document.getElementById("totalAmount").innerText;
+    let status = document.getElementById("paymentStatus");
+
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Full Name is mandatory.";
+        return;
+    }
+
+    if (card.length !== 16) {
+        document.getElementById("cardNumberError").innerText = "Card Number must be 16 digits.";
+        return;
+    }
+
+    if (total === "") {
+        status.style.color = "red";
+        status.innerText = "Please select valid dates.";
+        return;
+    }
+
+    // Show processing message (no alert)
+    status.style.color = "orange";
+    status.innerText = "⏳ Processing Payment...";
+
+    setTimeout(function() {
+
+        status.style.color = "green";
+        status.innerText = "✅ Booking Confirmed Successfully!";
+
+        setTimeout(function() {
+            closeModal();
+            status.innerText = "";
+        }, 2000);
+
+    }, 2000);
+}
+
+
+// ================= CLOSE WHEN CLICK OUTSIDE =================
+window.onclick = function(event) {
+    let modal = document.getElementById("bookingModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+};
+
+
+</script>
+
+</body>
+</html>

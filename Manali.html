@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manali Camping & Adventure</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            background: linear-gradient(135deg,#001f33,#00334d);
+            color:white;
+            font-family:Segoe UI;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= DESTINATION INTRO ================= -->
+<section class="destination-info">
+    <h1>Manali Camping & Adventure</h1>
+    <p>
+        Experience snow-capped mountains, river-side camps,
+        thrilling adventure sports, and peaceful Himalayan views
+        in the heart of Himachal Pradesh.
+    </p>
+</section>
+
+
+<!-- ================= POPULAR ACTIVITIES ================= -->
+<section class="activities-section">
+
+    <h2>🔥 Popular Activities in Manali</h2>
+
+    <div class="activities-container">
+
+        <div class="activity-card">
+            <h3>🏂 Solang Valley Adventure</h3>
+            <p>Paragliding, skiing, snow scooter rides & ATV.</p>
+        </div>
+
+        <div class="activity-card">
+            <h3>🌊 River Rafting</h3>
+            <p>Exciting rafting experience in Beas River.</p>
+        </div>
+
+        <div class="activity-card">
+            <h3>🚙 Rohtang Pass Trip</h3>
+            <p>Snow drive and panoramic mountain views.</p>
+        </div>
+
+        <div class="activity-card">
+            <h3>🥾 Trekking & Camping</h3>
+            <p>Hampta Pass & mountain trekking routes.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CAMPING PROPERTIES ================= -->
+<section class="properties">
+
+    <div class="property-card">
+        <img src="./image/manali1.jpg">
+        <div class="property-info">
+            <h3>River Side Camp</h3>
+            <p>Camp beside Beas River with bonfire nights.</p>
+            <p class="price">₹2,800 / night</p>
+            <button onclick="openModal('River Side Camp',2800)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="property-card">
+        <img src="./image/manali2.jpg">
+        <div class="property-info">
+            <h3>Mountain View Camp</h3>
+            <p>Wake up to Himalayan sunrise views.</p>
+            <p class="price">₹3,200 / night</p>
+            <button onclick="openModal('Mountain View Camp',3200)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="property-card">
+        <img src="./image/manali3.jpg">
+        <div class="property-info">
+            <h3>Adventure Base Camp</h3>
+            <p>Perfect for trekking and group stays.</p>
+            <p class="price">₹2,500 / night</p>
+            <button onclick="openModal('Adventure Base Camp',2500)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="property-card">
+        <img src="./image/manali4.jpg">
+        <div class="property-info">
+            <h3>Luxury Snow Camp</h3>
+            <p>Premium tents with heater & hot meals.</p>
+            <p class="price">₹3,800 / night</p>
+            <button onclick="openModal('Luxury Snow Camp',3800)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+    <div class="property-card">
+        <img src="./image/manali5.jpg">
+        <div class="property-info">
+            <h3>Forest Edge Retreat</h3>
+            <p>Peaceful camping surrounded by pine forests.</p>
+            <p class="price">₹2,200 / night</p>
+            <button onclick="openModal('Forest Edge Retreat',2200)">
+                Book Now
+            </button>
+        </div>
+    </div>
+
+</section>
+
+</body>
+</html><!-- ===== BOOKING + PAYMENT MODAL ===== -->
+<div id="bookingModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+
+        <div class="modal-container">
+
+            <!-- ================= LEFT : BOOKING ================= -->
+            <div class="booking-section">
+                <h2>Booking Details</h2>
+
+                <input type="text" id="fullName" placeholder="Full Name">
+                <small class="error" id="nameError"></small>
+
+                <input type="email" id="email" placeholder="Email Address">
+                <small class="error" id="emailError"></small>
+
+                <input type="tel" id="phone" placeholder="Phone Number">
+                <small class="error" id="phoneError"></small>
+
+                <label>Check-in</label>
+                <input type="date" id="checkin">
+                <small class="error" id="checkinError"></small>
+
+                <label>Check-out</label>
+                <input type="date" id="checkout">
+                <small class="error" id="checkoutError"></small>
+            </div>
+
+
+            <!-- ================= RIGHT : PAYMENT ================= -->
+            <div class="payment-section">
+                <h2>Payment Details</h2>
+
+                <div class="summary-box">
+                    <p><strong>Camp:</strong> <span id="campName"></span></p>
+                    <p><strong>Price/Night:</strong> ₹<span id="campPrice"></span></p>
+                    <p><strong>Total:</strong> ₹<span id="totalAmount"></span></p>
+                </div>
+
+                <input type="text" id="cardName" placeholder="Card Holder Name">
+                <small class="error" id="cardNameError"></small>
+
+                <input type="text" id="cardNumber" placeholder="Card Number (16 digits)">
+                <small class="error" id="cardNumberError"></small>
+
+                <div class="card-row">
+                    <div>
+                        <input type="text" id="expiry" placeholder="MM/YY">
+                        <small class="error" id="expiryError"></small>
+                    </div>
+
+                    <div>
+                        <input type="password" id="cvv" placeholder="CVV">
+                        <small class="error" id="cvvError"></small>
+                    </div>
+                </div>
+
+                <p id="paymentStatus" class="payment-status"></p>
+
+                <button id="payBtn" onclick="payNow()">Proceed to Pay</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>    
+
+let selectedPrice = 0;
+
+// ================= OPEN MODAL =================
+function openModal(name, price) {
+    document.getElementById("bookingModal").style.display = "flex";
+    document.getElementById("campName").innerText = name;
+    document.getElementById("campPrice").innerText = price;
+    document.getElementById("totalAmount").innerText = "";
+    selectedPrice = price;
+}
+
+// ================= CLOSE MODAL =================
+function closeModal() {
+    document.getElementById("bookingModal").style.display = "none";
+}
+
+// ================= CALCULATE TOTAL =================
+document.getElementById("checkin").addEventListener("change", calculateTotal);
+document.getElementById("checkout").addEventListener("change", calculateTotal);
+
+function calculateTotal() {
+
+    let checkinValue = document.getElementById("checkin").value;
+    let checkoutValue = document.getElementById("checkout").value;
+
+    if (!checkinValue || !checkoutValue) return;
+
+    let checkin = new Date(checkinValue);
+    let checkout = new Date(checkoutValue);
+
+    let error = document.getElementById("checkoutError");
+
+    if (checkout <= checkin) {
+        error.innerText = "Check-out must be after check-in.";
+        document.getElementById("totalAmount").innerText = "";
+        return;
+    }
+
+    error.innerText = "";
+
+    let nights = (checkout - checkin) / (1000 * 60 * 60 * 24);
+    let total = nights * selectedPrice;
+
+    document.getElementById("totalAmount").innerText = total;
+}
+
+
+// ================= NAME VALIDATION =================
+document.getElementById("fullName").addEventListener("input", function() {
+
+    let name = this.value.trim();
+    let error = document.getElementById("nameError");
+
+    if (name === "") {
+        error.innerText = "Full Name is mandatory.";
+        this.classList.add("invalid");
+        this.classList.remove("valid");
+    }
+    else if (name.length < 3) {
+        error.innerText = "Name must be at least 3 characters.";
+        this.classList.add("invalid");
+        this.classList.remove("valid");
+    }
+    else {
+        error.innerText = "";
+        this.classList.remove("invalid");
+        this.classList.add("valid");
+    }
+});
+
+
+// ================= CARD NUMBER VALIDATION =================
+document.getElementById("cardNumber").addEventListener("input", function() {
+
+    let error = document.getElementById("cardNumberError");
+
+    // Allow numbers only
+    this.value = this.value.replace(/\D/g, '');
+
+    if (this.value.length === 0) {
+        error.innerText = "Card Number is mandatory.";
+        this.classList.add("invalid");
+        this.classList.remove("valid");
+    }
+    else if (this.value.length !== 16) {
+        error.innerText = "Card Number must be exactly 16 digits.";
+        this.classList.add("invalid");
+        this.classList.remove("valid");
+    }
+    else {
+        error.innerText = "";
+        this.classList.remove("invalid");
+        this.classList.add("valid");
+    }
+});
+
+
+// ================= CVV VALIDATION =================
+document.getElementById("cvv").addEventListener("input", function() {
+
+    let error = document.getElementById("cvvError");
+
+    if (!/^\d{3}$/.test(this.value)) {
+        error.innerText = "CVV must be 3 digits.";
+        this.classList.add("invalid");
+        this.classList.remove("valid");
+    } else {
+        error.innerText = "";
+        this.classList.remove("invalid");
+        this.classList.add("valid");
+    }
+});
+
+
+// ================= PAYMENT FUNCTION =================
+function payNow() {
+
+    let name = document.getElementById("fullName").value.trim();
+    let card = document.getElementById("cardNumber").value.trim();
+    let total = document.getElementById("totalAmount").innerText;
+    let status = document.getElementById("paymentStatus");
+
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Full Name is mandatory.";
+        return;
+    }
+
+    if (card.length !== 16) {
+        document.getElementById("cardNumberError").innerText = "Card Number must be 16 digits.";
+        return;
+    }
+
+    if (total === "") {
+        status.style.color = "red";
+        status.innerText = "Please select valid dates.";
+        return;
+    }
+
+    // Show processing message (no alert)
+    status.style.color = "orange";
+    status.innerText = "⏳ Processing Payment...";
+
+    setTimeout(function() {
+
+        status.style.color = "green";
+        status.innerText = "✅ Booking Confirmed Successfully!";
+
+        setTimeout(function() {
+            closeModal();
+            status.innerText = "";
+        }, 2000);
+
+    }, 2000);
+}
+
+
+// ================= CLOSE WHEN CLICK OUTSIDE =================
+window.onclick = function(event) {
+    let modal = document.getElementById("bookingModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+};
+
+
+</script>
+
+</body>
+</html>

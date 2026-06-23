@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In / Sign Up</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        .auth-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Background Image */
+        .bg-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        /* Dark Overlay */
+        .auth-section::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Form Container */
+        .auth-container {
+            position: relative;
+            z-index: 2;
+            background: white;
+            padding: 40px;
+            width: 360px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #4CAF50;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: #4CAF50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .auth-btn:hover {
+            background: #3e8e41;
+        }
+
+        .toggle-link {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .toggle-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .form {
+            display: none;
+        }
+
+        .form.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<section class="auth-section">
+
+    <!-- Background Image -->
+    <img src="/image/camp3.jpg" class="bg-image" alt="Background">
+
+    <div class="auth-container">
+
+        <!-- SIGN IN FORM -->
+        <div class="form active" id="signin-form">
+            <h2>Sign In</h2>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="Enter your password" required>
+            </div>
+
+            <button class="auth-btn">Sign In</button>
+
+            <div class="toggle-link">
+                Don't have an account?
+                <a onclick="showSignup()">Sign Up</a>
+            </div>
+        </div>
+
+        <!-- SIGN UP FORM -->
+        <div class="form" id="signup-form">
+            <h2>Sign Up</h2>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="Create password" required>
+            </div>
+
+            <button class="auth-btn">Sign Up</button>
+
+            <div class="toggle-link">
+                Already have an account?
+                <a onclick="showSignin()">Sign In</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+    function showSignup() {
+        document.getElementById("signin-form").classList.remove("active");
+        document.getElementById("signup-form").classList.add("active");
+    }
+
+    function showSignin() {
+        document.getElementById("signup-form").classList.remove("active");
+        document.getElementById("signin-form").classList.add("active");
+    }
+</script>
+
+</body>
+</html>
